@@ -25,26 +25,26 @@ gameprojections_filename <- paste(
   sep = ""
 )
 ### setting gt title based on whether it's after a playoff week or not
-if (as.integer(upcoming) == 15) {
+if (as.integer(upcoming) == 14) {
   gt_title <- paste(year, "Conference Championship Week Game Projections")
-} else if (as.integer(upcoming) == 16) {
+} else if (as.integer(upcoming) == 15) {
   gt_title <- paste(year, "Army-Navy Game and Bowl Game Projections")
-} else if (as.integer(upcoming) == 17) {
+} else if (as.integer(upcoming) == 16) {
   gt_title <- paste(
     year,
     "Vortex of Accuracy Bowl Game and CFP First Round Projections"
   )
-} else if (as.integer(upcoming) == 18) {
+} else if (as.integer(upcoming) == 17) {
   gt_title <- paste(
     year,
     "Vortex of Accuracy Bowl Game and CFP Quarterfinals Projections"
   )
-} else if (as.integer(upcoming) == 19) {
+} else if (as.integer(upcoming) == 18) {
   gt_title <- paste(
     year,
     "Vortex of Accuracy Bowl Game and CFP Semifinals Projections"
   )
-} else if (as.integer(upcoming) == 20) {
+} else if (as.integer(upcoming) == 19) {
   gt_title <- paste(year, "Vortex of Accuracy CFP Championship Projection")
 } else {
   gt_title <- paste(
@@ -750,7 +750,7 @@ if (as.integer(upcoming) == 1) {
     # cols_move_to_end(columns = "win_prob") |>
     cols_hide(c(conference)) |>
     tab_footnote(
-      footnote = "Data from CFB Data API via cfbfastR"
+      footnote = "Data from CFBD API via cfbfastR"
     ) |>
     tab_options(table.width = pct(50))
   Pac12_ProjWins_gt
@@ -867,8 +867,7 @@ if (as.integer(upcoming) == 1) {
     # cols_move_to_end(columns = "win_prob") |>
     cols_hide(c(conference)) |>
     tab_footnote(
-      footnote = "Data from CFB Data API via cfbfastR, FCS data mostly from stats.ncaa.org,
-    VoA Ratings for FCS teams are actually SRS ratings taken from CFB Data API via cfbfastR"
+      footnote = "Data from CFBData API via cfbfastR"
     ) |>
     tab_options(table.width = pct(60))
   SunBelt_ProjWins_gt
@@ -963,8 +962,7 @@ upcoming_games_gt <- upcoming_games_df |>
     glm_win_prob
   )) |>
   tab_footnote(
-    footnote = "Data from CFB Data API via cfbfastR, FCS data mostly from stats.ncaa.org,
-    VoA Ratings for FCS teams are actually SRS ratings taken from CFB Data API via cfbfastR"
+    footnote = "Data from CFBData API via cfbfastR"
   )
 
 ### sorting df by projected win margin for ESPN prediction game
@@ -1048,7 +1046,7 @@ upcoming_games_gt_sorted <- upcoming_games_df_sorted |>
     glm_win_prob
   )) |>
   tab_footnote(
-    footnote = "Data from CFB Data API via cfbfastR"
+    footnote = "Data from CFBData API via cfbfastR"
   )
 upcoming_games_gt_sorted
 upcoming_games_gt

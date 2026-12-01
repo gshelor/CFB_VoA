@@ -1,6 +1,5 @@
 ##### CFB Vortex of Accuracy Model Evaluation #####
 ### cfbfastR returns fewer games than hitting the CFBD API directly so I'm using python to do that now
-
 ##### importing libraries #####
 import polars as pl
 import pandas as pd
