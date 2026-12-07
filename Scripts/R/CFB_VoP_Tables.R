@@ -28,24 +28,24 @@ gameprojections_filename <- paste(
 if (as.integer(upcoming) == 14) {
   gt_title <- paste(year, "Conference Championship Week Game Projections")
 } else if (as.integer(upcoming) == 15) {
-  gt_title <- paste(year, "Army-Navy Game and Bowl Game Projections")
-} else if (as.integer(upcoming) == 16) {
-  gt_title <- paste(
-    year,
-    "Vortex of Accuracy Bowl Game and CFP First Round Projections"
-  )
-} else if (as.integer(upcoming) == 17) {
-  gt_title <- paste(
-    year,
-    "Vortex of Accuracy Bowl Game and CFP Quarterfinals Projections"
-  )
-} else if (as.integer(upcoming) == 18) {
-  gt_title <- paste(
-    year,
-    "Vortex of Accuracy Bowl Game and CFP Semifinals Projections"
-  )
+  gt_title <- paste(year, "Army-Navy Game and FCS Playoff Projections")
 } else if (as.integer(upcoming) == 19) {
   gt_title <- paste(year, "Vortex of Accuracy CFP Championship Projection")
+  # } else if (as.integer(upcoming) == 17) {
+  #   gt_title <- paste(
+  #     year,
+  #     "Vortex of Accuracy Bowl Game and CFP/FCS Playoff Projections"
+  #   )
+  # } else if (as.integer(upcoming) == 18) {
+  #   gt_title <- paste(
+  #     year,
+  #     "Vortex of Accuracy Bowl Game and CFP Projections"
+  #   )
+} else if (as.integer(upcoming) >= 16) {
+  gt_title <- paste(
+    year,
+    "Vortex of Accuracy Bowl Game and CFP/FCS Playoff Projections"
+  )
 } else {
   gt_title <- paste(
     year,

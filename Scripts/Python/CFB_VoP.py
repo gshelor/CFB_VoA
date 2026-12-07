@@ -51,6 +51,7 @@ games_api_instance = cfbd.GamesApi(api_client)
 
 ##### reading in most recent VoA overall ratings #####
 if int(upcoming) == 1:
+    ##### Preseason VoA Ratings #####
     FBS_VoA = pl.read_parquet(os.path.join(os.getcwd(),
     "Data",
     "VoA" + cfb_year,
@@ -164,89 +165,91 @@ if int(upcoming) == 1:
         away_VoA_rating = pl.col("away_VoA_rating").fill_null(np.random.normal(LowerQtrRatings['VoA_Rating_Ovr'].mean(), LowerQtrRatings['VoA_Rating_Ovr'].std(), size=len(FullSeasonGames_df)))
     )
 
-elif int(upcoming) == 16:
-    ##### Week 16 Game Pull #####
-    ### as of 2025 (2024? I don't fully remember) the army navy game happens at the same time as bowl games and/or conference championship games that I can only pull via setting "season_type" to "postseason"
-    ### but army-navy is not postseason so I call it via the regular way, and also i think it's labeled in cfbd as a week 15 game? don't fully remember
-    ### anyway
-    ### reading in bowl games
-    BowlGames = pl.DataFrame(games_api_instance.get_games(year = int(cfb_year), season_type = "postseason"), infer_schema_length = None).filter(
-        pl.col("completed") == False
-    ).select(
-      ["id",
-      "season",
-      "week",
-      "start_date",
-      "neutral_site",
-      "home_team",
-      "home_classification",
-      "home_conference",
-      "away_team",
-      "away_classification",
-      "away_conference"]).filter(
-        (pl.col("home_team").is_in(PrevWeek_VoA['school'].implode())) & (pl.col("away_team").is_in(PrevWeek_VoA['school'].implode()))
-    )
-    ### just pulling all regular season games and filtering out games already completed
-    upcoming_games_df = pl.DataFrame(games_api_instance.get_games(year = int(cfb_year)), infer_schema_length = None).filter(
-        pl.col("completed") == False
-    ).select(
-      ["id",
-      "season",
-      "week",
-      "start_date",
-      "neutral_site",
-      "home_team",
-      "home_classification",
-      "home_conference",
-      "away_team",
-      "away_classification",
-      "away_conference"]).filter(
-        (pl.col("home_team").is_in(PrevWeek_VoA['school'].implode())) & (pl.col("away_team").is_in(PrevWeek_VoA['school'].implode()))
-    )
+# elif int(upcoming) == 16:
+#     ##### Week 16 Game Pull #####
+#     ### as of 2025 (2024? I don't fully remember) the army navy game happens at the same time as bowl games and/or conference championship games that I can only pull via setting "season_type" to "postseason"
+#     ### but army-navy is not postseason so I call it via the regular way, and also i think it's labeled in cfbd as a week 15 game? don't fully remember
+#     ### UPDATE: in 2026 Army-Navy is the only FBS game in week 15 on ESPN dot com. The first bowls are the tuesday after, so this might not be an issue in future years?
+#     ## could get fucked up with the 24-team playoff starting in 2027/28 though
+#     ### anyway
+#     ### reading in bowl games
+#     BowlGames = pl.DataFrame(games_api_instance.get_games(year = int(cfb_year), season_type = "postseason"), infer_schema_length = None).filter(
+#         pl.col("completed") == False
+#     ).select(
+#       ["id",
+#       "season",
+#       "week",
+#       "start_date",
+#       "neutral_site",
+#       "home_team",
+#       "home_classification",
+#       "home_conference",
+#       "away_team",
+#       "away_classification",
+#       "away_conference"]).filter(
+#         (pl.col("home_team").is_in(PrevWeek_VoA['school'].implode())) & (pl.col("away_team").is_in(PrevWeek_VoA['school'].implode()))
+#     )
+#     ### just pulling all regular season games and filtering out games already completed
+#     upcoming_games_df = pl.DataFrame(games_api_instance.get_games(year = int(cfb_year)), infer_schema_length = None).filter(
+#         pl.col("completed") == False
+#     ).select(
+#       ["id",
+#       "season",
+#       "week",
+#       "start_date",
+#       "neutral_site",
+#       "home_team",
+#       "home_classification",
+#       "home_conference",
+#       "away_team",
+#       "away_classification",
+#       "away_conference"]).filter(
+#         (pl.col("home_team").is_in(PrevWeek_VoA['school'].implode())) & (pl.col("away_team").is_in(PrevWeek_VoA['school'].implode()))
+#     )
 
-    ### combining any bowl games with whatever regular season games are left
-    upcoming_games_df = pl.concat([upcoming_games_df, BowlGames], how = "vertical")
-    ### setting initial temp df for assigning VoA ratings to games where both teams are in VoA
-    temp_ratings_df = PrevWeek_VoA.select(["school", "VoA_Rating_Ovr"]).rename({
-    "school": "home_team",
-    "VoA_Rating_Ovr": "home_VoA_rating"})
+#     ### combining any bowl games with whatever regular season games are left
+#     upcoming_games_df = pl.concat([upcoming_games_df, BowlGames], how = "vertical")
+#     ### setting initial temp df for assigning VoA ratings to games where both teams are in VoA
+#     temp_ratings_df = PrevWeek_VoA.select(["school", "VoA_Rating_Ovr"]).rename({
+#     "school": "home_team",
+#     "VoA_Rating_Ovr": "home_VoA_rating"})
 
-    ### assigning ratings for home teams
-    ### FBS Games
-    FBSGames = upcoming_games_df.filter((pl.col("home_team").is_in(FBS_VoA["school"].implode())) & (pl.col("away_team").is_in(FBS_VoA["school"].implode()))).join(temp_ratings_df, on = "home_team", how = "left")
-    ### FCS Games
-    FCSGames = upcoming_games_df.filter((pl.col("home_team").is_in(FCS_VoA["school"].implode())) & (pl.col("away_team").is_in(FCS_VoA["school"].implode()))).join(temp_ratings_df, on = "home_team", how = "left")
+#     ### assigning ratings for home teams
+#     ### FBS Games
+#     FBSGames = upcoming_games_df.filter((pl.col("home_team").is_in(FBS_VoA["school"].implode())) & (pl.col("away_team").is_in(FBS_VoA["school"].implode()))).join(temp_ratings_df, on = "home_team", how = "left")
+#     ### FCS Games
+#     FCSGames = upcoming_games_df.filter((pl.col("home_team").is_in(FCS_VoA["school"].implode())) & (pl.col("away_team").is_in(FCS_VoA["school"].implode()))).join(temp_ratings_df, on = "home_team", how = "left")
 
-    ### assigning ratings for away teams
-    temp_ratings_df = temp_ratings_df.rename({
-        "home_team": "away_team", 
-        "home_VoA_rating": "away_VoA_rating"})
-    FBSGames = FBSGames.join(temp_ratings_df, on = "away_team", how = "left")
-    FCSGames = FCSGames.join(temp_ratings_df, on = "away_team", how = "left")
+#     ### assigning ratings for away teams
+#     temp_ratings_df = temp_ratings_df.rename({
+#         "home_team": "away_team", 
+#         "home_VoA_rating": "away_VoA_rating"})
+#     FBSGames = FBSGames.join(temp_ratings_df, on = "away_team", how = "left")
+#     FCSGames = FCSGames.join(temp_ratings_df, on = "away_team", how = "left")
 
-    ### Games where just 1 team from the VoA is involved, not counting games above
-    NonVoAGames = upcoming_games_df.filter((pl.col("id").is_in(FBSGames["id"].implode()).not_()) & (pl.col("id").is_in(FCSGames["id"].implode()).not_()))
+#     ### Games where just 1 team from the VoA is involved, not counting games above
+#     NonVoAGames = upcoming_games_df.filter((pl.col("id").is_in(FBSGames["id"].implode()).not_()) & (pl.col("id").is_in(FCSGames["id"].implode()).not_()))
 
-    ### setting temp ratings df for games between FBS and FCS teams and maybe D1 (FBS or FCS) teams and D2/D3 teams
-    temp_ratings_df = AllD1VoA.select(["school", "VoA_Rating_Ovr"]).rename({
-        "school": "home_team",
-        "VoA_Rating_Ovr": "home_VoA_rating"})
-    ### adding VoA ratings to home teams in NonVoAGames
-    NonVoAGames = NonVoAGames.join(temp_ratings_df, on = "home_team", how = "left")
-    ### assigning ratings for away teams
-    temp_ratings_df = temp_ratings_df.rename({
-        "home_team": "away_team", 
-        "home_VoA_rating": "away_VoA_rating"})
-    ### adding VoA ratings to away teams in NonVoAGames
-    NonVoAGames = NonVoAGames.join(temp_ratings_df, on = "away_team", how = "left")
+#     ### setting temp ratings df for games between FBS and FCS teams and maybe D1 (FBS or FCS) teams and D2/D3 teams
+#     temp_ratings_df = AllD1VoA.select(["school", "VoA_Rating_Ovr"]).rename({
+#         "school": "home_team",
+#         "VoA_Rating_Ovr": "home_VoA_rating"})
+#     ### adding VoA ratings to home teams in NonVoAGames
+#     NonVoAGames = NonVoAGames.join(temp_ratings_df, on = "home_team", how = "left")
+#     ### assigning ratings for away teams
+#     temp_ratings_df = temp_ratings_df.rename({
+#         "home_team": "away_team", 
+#         "home_VoA_rating": "away_VoA_rating"})
+#     ### adding VoA ratings to away teams in NonVoAGames
+#     NonVoAGames = NonVoAGames.join(temp_ratings_df, on = "away_team", how = "left")
 
-    ### rejoining all games backtogether to get FullSeason_Games with VoA Ratings attached
-    random.seed(802)
-    upcoming_games_df = pl.concat([FBSGames, FCSGames, NonVoAGames], how = "vertical").sort(["start_date", "id"], descending = False).with_columns(
-        home_VoA_rating = pl.col("home_VoA_rating").fill_null(np.random.normal(LowerQtrRatings['VoA_Rating_Ovr'].mean(), LowerQtrRatings['VoA_Rating_Ovr'].std(), size=len(upcoming_games_df))),
-        away_VoA_rating = pl.col("away_VoA_rating").fill_null(np.random.normal(LowerQtrRatings['VoA_Rating_Ovr'].mean(), LowerQtrRatings['VoA_Rating_Ovr'].std(), size=len(upcoming_games_df)))
-    )
-elif int(upcoming) > 16:
+#     ### rejoining all games backtogether to get FullSeason_Games with VoA Ratings attached
+#     random.seed(802)
+#     upcoming_games_df = pl.concat([FBSGames, FCSGames, NonVoAGames], how = "vertical").sort(["start_date", "id"], descending = False).with_columns(
+#         home_VoA_rating = pl.col("home_VoA_rating").fill_null(np.random.normal(LowerQtrRatings['VoA_Rating_Ovr'].mean(), LowerQtrRatings['VoA_Rating_Ovr'].std(), size=len(upcoming_games_df))),
+#         away_VoA_rating = pl.col("away_VoA_rating").fill_null(np.random.normal(LowerQtrRatings['VoA_Rating_Ovr'].mean(), LowerQtrRatings['VoA_Rating_Ovr'].std(), size=len(upcoming_games_df)))
+#     )
+elif int(upcoming) >= 16:
     ### pulling bowl games
     upcoming_games_df = pl.DataFrame(games_api_instance.get_games(year = int(cfb_year), season_type = "postseason"), infer_schema_length = None).filter(
         pl.col("completed") == False
