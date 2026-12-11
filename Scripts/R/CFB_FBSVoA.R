@@ -358,30 +358,30 @@ OffDef_EPA_Plot_filename <- paste(
   sep = ""
 )
 ### setting gt title based on whether it's after a playoff week or not
-if (as.integer(cfb_week) == 15) {
+if (as.integer(cfb_week) == 14) {
   gt_top25_title <- paste(year, "Conference Championship Week", VoA_Top25_text)
   gt_title <- paste(year, "Conference Championship Week", VoA_text)
+  # } else if (as.integer(cfb_week) == 15) {
+  #   gt_top25_title <- paste(
+  #     year,
+  #     "Post Army-Navy Game (and Possibly a Bowl or 2)",
+  #     VoA_Top25_text
+  #   )
+  #   gt_title <- paste(
+  #     year,
+  #     "Post Army-Navy Game (and Possibly a Bowl or 2)",
+  #     VoA_text
+  #   )
 } else if (as.integer(cfb_week) == 16) {
-  gt_top25_title <- paste(
-    year,
-    "Post Army-Navy Game (and Possibly a Bowl or 2)",
-    VoA_Top25_text
-  )
-  gt_title <- paste(
-    year,
-    "Post Army-Navy Game (and Possibly a Bowl or 2)",
-    VoA_text
-  )
-} else if (as.integer(cfb_week) == 17) {
   gt_top25_title <- paste(year, "CFP First Round", VoA_Top25_text)
   gt_title <- paste(year, "CFP First Round", VoA_text)
-} else if (as.integer(cfb_week) == 18) {
+} else if (as.integer(cfb_week) == 17) {
   gt_top25_title <- paste(year, "CFP Quarterfinals", VoA_Top25_text)
   gt_title <- paste(year, "CFP Quarterfinals", VoA_text)
-} else if (as.integer(cfb_week) == 19) {
+} else if (as.integer(cfb_week) == 18) {
   gt_top25_title <- paste(year, "CFP Semifinals", VoA_Top25_text)
   gt_title <- paste(year, "CFP Semifinals", VoA_text)
-} else if (as.integer(cfb_week) == 20) {
+} else if (as.integer(cfb_week) == 19) {
   gt_top25_title <- paste(year, Postseason_text, VoA_Top25_text)
   gt_title <- paste(year, Postseason_text, VoA_text)
 } else if (as.integer(cfb_week) == 0) {
