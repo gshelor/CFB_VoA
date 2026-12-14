@@ -1057,5 +1057,14 @@ upcoming_games_gt |>
     path = here("Outputs", "RVoA", paste0("VoA", year), "VoP")
   )
 
+### simple function to take VoA Ratings and field neutrality as inputs
+margin_projection <- function(away, home, neutral) {
+  margin_proj <- PrevWeek_VoA$VoA_Rating_Ovr[PrevWeek_VoA$school == away] -
+    PrevWeek_VoA$VoA_Rating_Ovr[PrevWeek_VoA$school == home]
+  if (neutral == FALSE) {
+    margin_proj <- margin_proj - 2
+  }
+  return(margin_proj)
+}
 ### checking my level of remaining API calls
 cfbd_api_key_info()
