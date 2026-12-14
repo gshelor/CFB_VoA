@@ -54,48 +54,7 @@ PrevWeekFBSFCSVoA = pl.read_csv(os.path.join(os.getcwd(),
 
 
 ##### Reading in completed games #####
-if int(cfb_week) >= 17:
-    print("fix the below code")
-  ### reading in most recent week's projections
-#   PrevWeekVoP = pl.read_parquet(os.path.join(os.getcwd(),
-#     "Data",
-#     "VoA" +season,
-#     "Projections",
-#     season + VoP_text + week_text, cfb_week, "Games.csv")
-#   ).filter(
-#     (pl.col("home_team").is_in(PrevWeekFBSFCSVoA['school'].implode())) | (pl.col("away_team").is_in(PrevWeekFBSFCSVoA['school'].implode())).select(["id", "predicted"]
-#         ))
-#     PrevWeekVoP = PrevWeekVoP.rename({"game_id", "proj_margin")
-
-#   LastWeekGames = cfbd_game_info(
-#     int(season),
-#     season_type = "postseason"
-#   ) |>
-#     filter(completed == TRUE) |>
-#     filter(game_id %in% PrevWeekVoP$game_id) |>
-#     select(
-#       game_id,
-#       season,
-#       week,
-#       completed,
-#       home_team,
-#       home_points,
-#       away_team,
-#       away_points
-#     ) |>
-#     mutate(
-#       result = away_points - home_points,
-#       winner = case_when(result > 0 ~ away_team, TRUE ~ home_team)
-#     )
-
-#   LastWeekSpreads_temp = cfbd_betting_lines(
-#     year = int(season),
-#     season_type = "postseason"
-#   ) |>
-#     filter(game_id %in% PrevWeekVoP$game_id) |>
-#     select(game_id, spread, home_moneyline, away_moneyline)
-elif int(cfb_week) == 16:
-    print("fix the below code")
+if int(cfb_week) >= 16:
     ### reading in most recent week's projections
     PrevWeekVoP = pl.read_csv(os.path.join(os.getcwd(),
     "Data",
@@ -111,56 +70,210 @@ elif int(cfb_week) == 16:
 
     # PrevWeekVoP = PrevWeekVoP.select(["id", "predicted"])
     PrevWeekVoP = PrevWeekVoP.rename({"predicted": "proj_margin"})
+  # colnames(PrevWeekFBSVoP) = c("game_id", "proj_margin")
+  # colnames(PrevWeekFCSVoP) = c("game_id", "proj_margin")
+  # colnames(PrevWeekCrossDivVoP) = c("game_id", "proj_margin")
 
-#   ### reading in completed games from previous week
-#   ## in week 16, this should just be Army-Navy, with any completed bowl games being read in separately below
-#   LastWeekGames = cfbd_game_info(int(season)) |>
-#     filter(completed == TRUE) |>
-#     filter(week == int(cfb_week)) |>
-#     filter(game_id %in% PrevWeekVoP$game_id) |>
-#     select(
-#       game_id,
-#       season,
-#       week,
-#       completed,
-#       home_team,
-#       home_points,
-#       away_team,
-#       away_points
-#     ) |>
-#     mutate(
-#       result = away_points - home_points,
-#       winner = case_when(result > 0 ~ away_team, TRUE ~ home_team)
-#     )
-#   ### because of conference realignment and CFP expansion, bowl games now happen on the same weekend as the Army-Navy game because we as a society insist on constantly creating new personal affronts to god
-#   LastWeekBowlGames = cfbd_game_info(
-#     int(season),
-#     season_type = "postseason"
-#   ) |>
-#     filter(completed == TRUE) |>
-#     filter(game_id %in% PrevWeekVoP$game_id) |>
-#     select(
-#       game_id,
-#       season,
-#       week,
-#       completed,
-#       home_team,
-#       home_points,
-#       away_team,
-#       away_points
-#     ) |>
-#     mutate(
-#       result = away_points - home_points,
-#       winner = case_when(result > 0 ~ away_team, TRUE ~ home_team)
+    LastWeekGames = pl.DataFrame(games_api_instance.get_games(year = int(season), season_type = "postseason"), infer_schema_length = None).filter(
+        pl.col("completed") == True
+        ).filter(
+            pl.col("id").is_in(PrevWeekVoP["id"].implode())
+            ).select(
+                ["id",
+                "season",
+                "week",
+                "completed",
+                "home_team",
+                "home_classification",
+                "home_points",
+                "away_team",
+                "away_classification",
+                "away_points"]
+                ).with_columns(
+                    result = pl.col("away_points") - pl.col("home_points")
+                    ).with_columns(
+                        winner = pl.when(pl.col("result") > 0).then(pl.col("away_team")).otherwise(pl.col("home_team"))
+                        )
+
+    LastWeekSpreads = pl.DataFrame(betting_api_instance.get_lines(year = int(season), season_type = "postseason"), infer_schema_length = None, strict = False).filter(
+        pl.col("id").is_in(PrevWeekVoP["id"].implode())
+        ).explode('lines').unnest('lines').pivot(
+            values=["spread", "over_under"],
+            index=["id", "season", "season_type", "start_date", "home_team_id", "home_team", "home_conference", "home_classification", "home_score", "away_team_id", "away_team", "away_conference", "away_classification", "away_score", "home_moneyline", "away_moneyline"], # game identifier
+            on="provider"
+            ).with_columns(
+                mean_spread = pl.mean_horizontal(pl.selectors.starts_with("spread"), ignore_nulls = True)#,
+                ### calculating actual margin, to be compared to mean_spread and VoA projection
+                ## away score minus home score because of how the CFBD API takes projections, so that's how I set up the VoA projections too
+                # result = pl.col('away_score') - pl.col('home_score')
+        ).select(
+            ['id', 'mean_spread', 'home_moneyline', 'away_moneyline']
+            )
+
+    ### joining games and spread info
+    LastWeekGames = LastWeekGames.join(LastWeekSpreads, on = "id", how = "left").join(
+        PrevWeekVoP, on = "id", how = "left"
+    ).with_columns(
+        VoA_AE = (pl.col('result') - pl.col('proj_margin')).abs(),
+        vegas_AE = (pl.col('result') - pl.col('mean_spread')).abs(),
+        VoA_SE = (pl.col('result') - pl.col('proj_margin')).pow(2),
+        vegas_SE = (pl.col('result') - pl.col('mean_spread')).pow(2),
+        VoA_correct_winner = pl.when(
+            ((pl.col('proj_margin') < 0) & (pl.col('result') < 0)) | 
+            ((pl.col('proj_margin') > 0) & (pl.col('result') > 0))).then(1)
+            .otherwise(0),
+        vegas_correct_winner = pl.when(
+            ((pl.col('result') < 0) & (pl.col('mean_spread') < 0)) | 
+            ((pl.col('result') > 0) & (pl.col('mean_spread') > 0))).then(1)
+            .otherwise(0),
+        VoA_ATS_winner = pl.when(
+            ((pl.col('proj_margin') < pl.col('mean_spread')) & (pl.col('result') < pl.col('mean_spread'))) |
+            ((pl.col('proj_margin') > pl.col('mean_spread')) & (pl.col('result') > pl.col('mean_spread')))).then(1)
+        .otherwise(0)
+    ).with_columns(
+        VoA_AEATS_winner = pl.when(pl.col('VoA_AE') < pl.col('vegas_AE')).then(1).otherwise(0),
+        payout = pl.when(
+            pl.col("VoA_correct_winner") == 0).then(-1).when(
+                ### home wins
+                (pl.col("proj_margin") < 0) & (pl.col("home_moneyline") < 0)
+            ).then(1 + (100 / pl.col("home_moneyline").abs())).when(
+                (pl.col("proj_margin") < 0) & (pl.col("home_moneyline") > 0)
+            ).then(1 + (pl.col("home_moneyline") / 100)).when(
+                ### away wins
+                (pl.col("proj_margin") > 0) & (pl.col("away_moneyline") < 0)
+            ).then(1 + (100 / pl.col("away_moneyline").abs())).when(
+                (pl.col("proj_margin") > 0) & (pl.col("away_moneyline") > 0)
+            ).then(1 + (pl.col("away_moneyline") / 100)).otherwise(0)
+    ).with_columns(
+        profit = pl.when(
+            pl.col("VoA_correct_winner") == 0
+        ).then(-1).when(
+            pl.col("payout") == 0
+        ).then(0).otherwise(pl.col("payout") - 1)
+    )
+
+    ### filtering out games by subdivision or if cross-subdivision to calculate specific errors for those kinds of games
+    PrevWeekFBSGames = LastWeekGames.filter(
+        (pl.col("home_classification") == "fbs") & (pl.col("away_classification") == "fbs")
+        )
+
+    PrevWeekFCSGames = LastWeekGames.filter(
+        (pl.col("home_classification") == "fcs") & (pl.col("away_classification") == "fcs")
+        )
+
+    PrevWeekCrossDivGames = LastWeekGames.filter(
+        pl.col("home_classification") != pl.col("away_classification")
+        )
+# elif int(cfb_week) == 16:
+#     ### reading in most recent week's projections
+#     PrevWeekVoP = pl.read_csv(os.path.join(os.getcwd(),
+#     "Data",
+#     "VoA" + season,
+#     "Projections",
+#     "CFBD",
+#     season + VoP_text + week_text + cfb_week + "Games.csv")
+#     ).filter(
+#         (pl.col("home").is_in(PrevWeekFBSFCSVoA["school"].implode())) & (pl.col("away").is_in(PrevWeekFBSFCSVoA["school"].implode()))
+#         ).select(
+#             ["id", "predicted"]
+#             )
+
+#     # PrevWeekVoP = PrevWeekVoP.select(["id", "predicted"])
+#     PrevWeekVoP = PrevWeekVoP.rename({"predicted": "proj_margin"})
+#   # colnames(PrevWeekFBSVoP) = c("game_id", "proj_margin")
+#   # colnames(PrevWeekFCSVoP) = c("game_id", "proj_margin")
+#   # colnames(PrevWeekCrossDivVoP) = c("game_id", "proj_margin")
+
+#     LastWeekGames = pl.DataFrame(games_api_instance.get_games(year = int(season), season_type = "postseason"), infer_schema_length = None).filter(
+#         pl.col("completed") == True
+#         ).filter(
+#             pl.col("id").is_in(PrevWeekVoP["id"].implode())
+#             ).select(
+#                 ["id",
+#                 "season",
+#                 "week",
+#                 "completed",
+#                 "home_team",
+#                 "home_classification",
+#                 "home_points",
+#                 "away_team",
+#                 "away_classification",
+#                 "away_points"]
+#                 ).with_columns(
+#                     result = pl.col("away_points") - pl.col("home_points")
+#                     ).with_columns(
+#                         winner = pl.when(pl.col("result") > 0).then(pl.col("away_team")).otherwise(pl.col("home_team"))
+#                         )
+
+#     LastWeekSpreads = pl.DataFrame(betting_api_instance.get_lines(year = int(season), season_type = "postseason"), infer_schema_length = None, strict = False).filter(
+#         pl.col("id").is_in(PrevWeekVoP["id"].implode())
+#         ).explode('lines').unnest('lines').pivot(
+#             values=["spread", "over_under"],
+#             index=["id", "season", "season_type", "start_date", "home_team_id", "home_team", "home_conference", "home_classification", "home_score", "away_team_id", "away_team", "away_conference", "away_classification", "away_score", "home_moneyline", "away_moneyline"], # game identifier
+#             on="provider"
+#             ).with_columns(
+#                 mean_spread = pl.mean_horizontal(pl.selectors.starts_with("spread"), ignore_nulls = True)#,
+#                 ### calculating actual margin, to be compared to mean_spread and VoA projection
+#                 ## away score minus home score because of how the CFBD API takes projections, so that's how I set up the VoA projections too
+#                 # result = pl.col('away_score') - pl.col('home_score')
+#         ).select(
+#             ['id', 'mean_spread', 'home_moneyline', 'away_moneyline']
+#             )
+
+#     ### joining games and spread info
+#     LastWeekGames = LastWeekGames.join(LastWeekSpreads, on = "id", how = "left").join(
+#         PrevWeekVoP, on = "id", how = "left"
+#     ).with_columns(
+#         VoA_AE = (pl.col('result') - pl.col('proj_margin')).abs(),
+#         vegas_AE = (pl.col('result') - pl.col('mean_spread')).abs(),
+#         VoA_SE = (pl.col('result') - pl.col('proj_margin')).pow(2),
+#         vegas_SE = (pl.col('result') - pl.col('mean_spread')).pow(2),
+#         VoA_correct_winner = pl.when(
+#             ((pl.col('proj_margin') < 0) & (pl.col('result') < 0)) | 
+#             ((pl.col('proj_margin') > 0) & (pl.col('result') > 0))).then(1)
+#             .otherwise(0),
+#         vegas_correct_winner = pl.when(
+#             ((pl.col('result') < 0) & (pl.col('mean_spread') < 0)) | 
+#             ((pl.col('result') > 0) & (pl.col('mean_spread') > 0))).then(1)
+#             .otherwise(0),
+#         VoA_ATS_winner = pl.when(
+#             ((pl.col('proj_margin') < pl.col('mean_spread')) & (pl.col('result') < pl.col('mean_spread'))) |
+#             ((pl.col('proj_margin') > pl.col('mean_spread')) & (pl.col('result') > pl.col('mean_spread')))).then(1)
+#         .otherwise(0)
+#     ).with_columns(
+#         VoA_AEATS_winner = pl.when(pl.col('VoA_AE') < pl.col('vegas_AE')).then(1).otherwise(0),
+#         payout = pl.when(
+#             pl.col("VoA_correct_winner") == 0).then(-1).when(
+#                 ### home wins
+#                 (pl.col("proj_margin") < 0) & (pl.col("home_moneyline") < 0)
+#             ).then(1 + (100 / pl.col("home_moneyline").abs())).when(
+#                 (pl.col("proj_margin") < 0) & (pl.col("home_moneyline") > 0)
+#             ).then(1 + (pl.col("home_moneyline") / 100)).when(
+#                 ### away wins
+#                 (pl.col("proj_margin") > 0) & (pl.col("away_moneyline") < 0)
+#             ).then(1 + (100 / pl.col("away_moneyline").abs())).when(
+#                 (pl.col("proj_margin") > 0) & (pl.col("away_moneyline") > 0)
+#             ).then(1 + (pl.col("away_moneyline") / 100)).otherwise(0)
+#     ).with_columns(
+#         profit = pl.when(
+#             pl.col("VoA_correct_winner") == 0
+#         ).then(-1).when(
+#             pl.col("payout") == 0
+#         ).then(0).otherwise(pl.col("payout") - 1)
 #     )
 
-    ### binding regular season games and completed bowl games together for error calculation
-    LastWeekGames = pl.concat([LastWeekGames, LastWeekBowlGames], how = "vertical")
-#   ### pulling spread lines to compare to VoA error
-#   LastWeekSpreads_temp = cfbd_betting_lines(year = int(season)) |>
-#     filter(week == int(cfb_week)) |>
-#     filter(game_id %in% PrevWeekVoP$game_id) |>
-#     select(game_id, spread, home_moneyline, away_moneyline)
+#     ### filtering out games by subdivision or if cross-subdivision to calculate specific errors for those kinds of games
+#     PrevWeekFBSGames = LastWeekGames.filter(
+#         (pl.col("home_classification") == "fbs") & (pl.col("away_classification") == "fbs")
+#         )
+
+#     PrevWeekFCSGames = LastWeekGames.filter(
+#         (pl.col("home_classification") == "fcs") & (pl.col("away_classification") == "fcs")
+#         )
+
+#     PrevWeekCrossDivGames = LastWeekGames.filter(
+#         pl.col("home_classification") != pl.col("away_classification")
+#         )
 else:
     ### reading in most recent week's projections
     PrevWeekVoP = pl.read_csv(os.path.join(os.getcwd(),
