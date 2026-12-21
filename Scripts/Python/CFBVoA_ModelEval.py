@@ -597,7 +597,7 @@ else:
     ### end of if/else statement
 
 
-if int(cfb_week) >= 2:
+if int(cfb_week) >= 3:
     SeasonMetrics = CompletedGames.group_by('season').agg(
         games = CompletedGames.height,
         VoA_MAE = CompletedGames['VoA_AE'].mean(),
@@ -606,12 +606,12 @@ if int(cfb_week) >= 2:
         vegas_FBS_MAE = FBSCompletedGames['vegas_AE'].mean(),
         VoA_FCS_MAE = FCSCompletedGames['VoA_AE'].mean(),
         vegas_FCS_MAE = FCSCompletedGames['vegas_AE'].mean(),
-        VoA_MSE = CompletedGames['VoA_SE'].mean(),
-        vegas_MSE = CompletedGames['vegas_SE'].mean(),
-        VoA_FBS_MSE = FBSCompletedGames['VoA_SE'].mean(),
-        vegas_FBS_MSE = FBSCompletedGames['vegas_SE'].mean(),
-        VoA_FCS_MSE = FCSCompletedGames['VoA_SE'].mean(),
-        vegas_FCS_MSE = FCSCompletedGames['vegas_SE'].mean(),
+        # VoA_MSE = CompletedGames['VoA_SE'].mean(),
+        # vegas_MSE = CompletedGames['vegas_SE'].mean(),
+        # VoA_FBS_MSE = FBSCompletedGames['VoA_SE'].mean(),
+        # vegas_FBS_MSE = FBSCompletedGames['vegas_SE'].mean(),
+        # VoA_FCS_MSE = FCSCompletedGames['VoA_SE'].mean(),
+        # vegas_FCS_MSE = FCSCompletedGames['vegas_SE'].mean(),
         VoA_RMSE = np.sqrt(CompletedGames['VoA_SE'].mean()),
         vegas_RMSE = np.sqrt(CompletedGames['vegas_SE'].mean()),
         VoA_FBS_RMSE = np.sqrt(FBSCompletedGames['VoA_SE'].mean()),

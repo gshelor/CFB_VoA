@@ -729,8 +729,8 @@ else:
         cfb_year + "VoPWeek" + upcoming + "Games.parquet"
     ))
 
-    ### writing out file for testing what payouts would be if I picked VoA's winners on kalshi
-    kalshi_df = upcoming_games_df.sort(
+    ### writing out file for testing what payouts would be if I picked VoA's winners on bets
+    bets_df = upcoming_games_df.sort(
         ["Proj_Margin"], descending = True).head(25).sort(
             ["start_date"], descending = False).select([
         "id",
@@ -747,11 +747,11 @@ else:
         "win_prob"
     ])
 
-    kalshi_df.write_csv(os.path.join(
+    bets_df.write_csv(os.path.join(
         os.getcwd(),
         "Data",
-        "Kalshi",
-        "CFBKalshi.csv"
+        "Bets",
+        "CFBBets.csv"
     ))
 
 

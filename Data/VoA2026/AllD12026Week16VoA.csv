@@ -1,0 +1,261 @@
+school,classification,conference,VoA_Rating_Ovr,VoA_Ranking_Ovr
+Wake Forest,fbs,ACC,37.27084271339679,1
+Notre Dame,fbs,FBS Independents,36.8837825779312,2
+Georgia,fbs,SEC,36.734667384850844,3
+Ohio State,fbs,Big Ten,36.47193633515536,4
+Alabama,fbs,SEC,33.45958388628806,5
+LSU,fbs,SEC,32.121515427039014,6
+Texas,fbs,SEC,31.886058405144556,7
+Indiana,fbs,Big Ten,28.70933258841358,8
+Utah,fbs,Big 12,28.156991105184172,9
+Miami,fbs,ACC,28.13578746613533,10
+Tennessee,fbs,SEC,27.056452877724695,11
+Texas Tech,fbs,Big 12,27.048366031873762,12
+BYU,fbs,Big 12,26.880763043496856,13
+South Carolina,fbs,SEC,24.448886844581633,14
+Arizona,fbs,Big 12,23.919351238517187,15
+UConn,fbs,FBS Independents,23.683019409055248,16
+USC,fbs,Big Ten,23.51057964970125,17
+Oregon,fbs,Big Ten,23.44980800153853,18
+Wisconsin,fbs,Big Ten,23.369180229639475,19
+Oklahoma,fbs,SEC,22.530573303332144,20
+Liberty,fbs,Conference USA,21.610477399936638,21
+Ole Miss,fbs,SEC,21.504750987899282,22
+Florida,fbs,SEC,21.01012281718194,23
+Boise State,fbs,Pac-12,20.773457717224126,24
+Northwestern,fbs,Big Ten,20.588083640512053,25
+Memphis,fbs,American Athletic,20.498257626557304,26
+Oklahoma State,fbs,Big 12,19.85968091041762,27
+UCLA,fbs,Big Ten,19.548546909780065,28
+Iowa,fbs,Big Ten,19.465769882658858,29
+Louisville,fbs,ACC,19.46430843105348,30
+Kansas,fbs,Big 12,18.791321690548596,31
+James Madison,fbs,Sun Belt,18.470827122429544,32
+Washington,fbs,Big Ten,18.07288419698195,33
+Penn State,fbs,Big Ten,17.825010318114458,34
+Houston,fbs,Big 12,17.697245471706296,35
+North Carolina,fbs,ACC,17.609544131816786,36
+Oregon State,fbs,Pac-12,17.01841030311122,37
+Texas State,fbs,Pac-12,16.706536044583643,38
+Missouri,fbs,SEC,16.685306195670414,39
+Auburn,fbs,SEC,16.5822509328792,40
+Nebraska,fbs,Big Ten,15.317350690606988,41
+Georgia Southern,fbs,Sun Belt,15.18043531792403,42
+Tulsa,fbs,American Athletic,14.940649363229763,43
+Florida State,fbs,ACC,14.102803264151845,44
+SMU,fbs,ACC,13.88885990963347,45
+Texas A&M,fbs,SEC,13.690678914724815,46
+Duke,fbs,ACC,13.689328945781574,47
+West Virginia,fbs,Big 12,13.655610049946324,48
+Mississippi State,fbs,SEC,13.279080177134958,49
+Louisiana,fbs,Sun Belt,12.903730139258808,50
+TCU,fbs,Big 12,11.76668804662016,51
+Iowa State,fbs,Big 12,11.664015017868252,52
+Arizona State,fbs,Big 12,11.234365303318292,53
+Illinois,fbs,Big Ten,11.127099288867402,54
+Michigan,fbs,Big Ten,11.042485999055277,55
+Cincinnati,fbs,Big 12,10.968742505863826,56
+Jacksonville State,fbs,Conference USA,10.53874956602251,57
+Baylor,fbs,Big 12,9.95517537610393,58
+Colorado State,fbs,Pac-12,9.922563602050214,59
+New Mexico,fbs,Mountain West,9.246043386163063,60
+Virginia Tech,fbs,ACC,9.20406037535065,61
+North Texas,fbs,American Athletic,8.66696015937751,62
+Kansas State,fbs,Big 12,8.409702385190474,63
+Fresno State,fbs,Pac-12,8.26241326762967,64
+Clemson,fbs,ACC,8.18385380378746,65
+Colorado,fbs,Big 12,7.834550225301472,66
+Georgia State,fbs,Sun Belt,6.606982962982393,67
+Vanderbilt,fbs,SEC,6.56801905944671,68
+Kentucky,fbs,SEC,5.898260517616832,69
+UTSA,fbs,American Athletic,5.838832371630696,70
+Syracuse,fbs,ACC,4.371015177476016,71
+Air Force,fbs,Mountain West,4.004122208765258,72
+Toledo,fbs,Mid-American,3.8311100168939873,73
+Louisiana Tech,fbs,Sun Belt,3.721831424460696,74
+NC State,fbs,ACC,3.537773030637563,75
+Pittsburgh,fbs,ACC,3.230469152324522,76
+South Florida,fbs,American Athletic,2.631932238264895,77
+UCF,fbs,Big 12,2.6073889758919684,78
+North Dakota State,fbs,Mountain West,1.8012518407273213,79
+UNLV,fbs,Mountain West,1.6961238460218002,80
+Temple,fbs,American Athletic,1.0944787479909923,81
+Ohio,fbs,Mid-American,0.808947369638501,82
+Maryland,fbs,Big Ten,0.7711587472144785,83
+Rutgers,fbs,Big Ten,0.6123594485435913,84
+South Alabama,fbs,Sun Belt,0.4694978411157251,85
+Michigan State,fbs,Big Ten,0.3997350812078597,86
+Florida Atlantic,fbs,American Athletic,0.027290665982016904,87
+Utah State,fbs,Pac-12,-0.21557018868297817,88
+App State,fbs,Sun Belt,-0.2191529537515038,89
+Miami (OH),fbs,Mid-American,-0.22419772059149778,90
+Wyoming,fbs,Mountain West,-0.24110474148977623,91
+Boston College,fbs,ACC,-0.3174108267698834,92
+Florida International,fbs,Conference USA,-0.36209142917466153,93
+Navy,fbs,American Athletic,-0.36593892562241415,94
+Virginia,fbs,ACC,-0.6240080643937507,95
+Nevada,fbs,Mountain West,-1.0815794286202802,96
+Buffalo,fbs,Mid-American,-1.3092908716910685,97
+Western Michigan,fbs,Mid-American,-2.1166443042362424,98
+UAB,fbs,American Athletic,-2.1328006812634612,99
+Tarleton State,fcs,UAC,-2.6971391934158273,100
+Delaware,fbs,Conference USA,-3.1656488460030907,101
+Stanford,fbs,ACC,-3.175009643397626,102
+San Diego State,fbs,Pac-12,-3.809491662393942,103
+Tulane,fbs,American Athletic,-4.141166045962827,104
+Arkansas,fbs,SEC,-4.238722767020569,105
+Purdue,fbs,Big Ten,-4.341368361393354,106
+Stephen F. Austin,fcs,Southland,-4.590929271376124,107
+Youngstown State,fcs,MVFC,-4.64001886515905,108
+Montana State,fcs,Big Sky,-4.8339832789868655,109
+Mercer,fcs,Southern,-4.888328530103463,110
+Austin Peay,fcs,UAC,-4.9674624614526,111
+Georgia Tech,fbs,ACC,-5.141023575518503,112
+Rice,fbs,American Athletic,-5.1942076590395665,113
+Arkansas State,fbs,Sun Belt,-5.261749292897388,114
+Central Michigan,fbs,Mid-American,-5.340653407339882,115
+South Dakota State,fcs,MVFC,-5.373815686462979,116
+Incarnate Word,fcs,Southland,-5.700288725966249,117
+Villanova,fcs,Patriot,-5.865789776113891,118
+Alabama A&M,fcs,SWAC,-5.981299718442086,119
+Arkansas-Pine Bluff,fcs,SWAC,-6.0195799565986885,120
+Kennesaw State,fbs,Conference USA,-6.06350651101091,121
+Butler,fcs,Pioneer,-6.072247174477461,122
+Minnesota,fbs,Big Ten,-6.2260356632035325,123
+Campbell,fcs,Coastal Athletic,-6.357644149315421,124
+South Dakota,fcs,MVFC,-6.915907267835843,125
+East Carolina,fbs,American Athletic,-7.212274160461714,126
+South Carolina State,fcs,MEAC,-7.227631343096818,127
+Tennessee Tech,fcs,Southern,-7.3363095214678795,128
+Southern Utah,fcs,Big Sky,-7.373854473932378,129
+Weber State,fcs,Big Sky,-7.42568875672272,130
+Elon,fcs,Coastal Athletic,-7.4781651060339795,131
+Central Connecticut,fcs,NEC,-7.750798262970783,132
+Alcorn State,fcs,SWAC,-7.877004927027504,133
+Bryant,fcs,Coastal Athletic,-7.951145840315883,134
+Southern Miss,fbs,Sun Belt,-8.013653639068828,135
+Montana,fcs,Big Sky,-8.059377868861493,136
+Chattanooga,fcs,Southern,-8.072231150753936,137
+Massachusetts,fbs,Mid-American,-8.108869515492088,138
+Stony Brook,fcs,Coastal Athletic,-8.267093458481197,139
+Western Illinois,fcs,OVC,-8.28415558012707,140
+Middle Tennessee,fbs,Conference USA,-8.343085582883084,141
+Duquesne,fcs,NEC,-8.501183307330896,142
+Monmouth,fcs,Coastal Athletic,-8.66095516816182,143
+Coastal Carolina,fbs,Sun Belt,-8.71220867630219,144
+Harvard,fcs,Ivy,-8.749214485589828,145
+Lehigh,fcs,Patriot,-9.048609766138185,146
+Dayton,fcs,Pioneer,-9.61582288737247,147
+Norfolk State,fcs,MEAC,-9.73099032204749,148
+North Alabama,fcs,UAC,-9.845447396564644,149
+Northern Arizona,fcs,Big Sky,-9.858512314875142,150
+Sacred Heart,fcs,Coastal Athletic,-9.873608374181899,151
+North Dakota,fcs,MVFC,-9.905824981496778,152
+Hawai'i,fbs,Mountain West,-9.927838225204948,153
+Brown,fcs,Ivy,-9.942224629826413,154
+St. Thomas (MN),fcs,Pioneer,-9.991076946962352,155
+Northern Illinois,fbs,Mountain West,-10.025098410017947,156
+Idaho State,fcs,Big Sky,-10.058017530731538,157
+Robert Morris,fcs,NEC,-10.06027012260108,158
+Lamar,fcs,Southland,-10.077037787495371,159
+Washington State,fbs,Pac-12,-10.110697322404803,160
+Princeton,fcs,Ivy,-10.16973902451875,161
+Marist,fcs,Pioneer,-10.232482407240811,162
+Cornell,fcs,Ivy,-10.26048168269589,163
+Holy Cross,fcs,Patriot,-10.310124792527564,164
+UAlbany,fcs,Coastal Athletic,-10.625584196568441,165
+East Tennessee State,fcs,Southern,-10.650780503593467,166
+San José State,fbs,Mountain West,-10.731757872051134,167
+Old Dominion,fbs,Sun Belt,-10.768180522859303,168
+Western Kentucky,fbs,Conference USA,-11.10004053885077,169
+North Carolina Central,fcs,MEAC,-11.11745324015618,170
+Western Carolina,fcs,Southern,-11.121155084388867,171
+Marshall,fbs,Sun Belt,-11.139849163218827,172
+Stonehill,fcs,NEC,-11.29290527586138,173
+San Diego,fcs,Pioneer,-11.295926406184815,174
+Dartmouth,fcs,Ivy,-11.304659177235756,175
+Alabama State,fcs,SWAC,-11.40948526052183,176
+Morgan State,fcs,MEAC,-11.435598473143429,177
+Troy,fbs,Sun Belt,-11.541683616745594,178
+Jackson State,fcs,SWAC,-11.663212850796992,179
+UC Davis,fcs,Big Sky,-11.79757156780572,180
+Idaho,fcs,Big Sky,-11.90700743038242,181
+Towson,fcs,Coastal Athletic,-11.981284828307315,182
+Colgate,fcs,Patriot,-11.994556741731614,183
+North Carolina A&T,fcs,Coastal Athletic,-12.00237473037929,184
+Furman,fcs,Southern,-12.278558860483816,185
+Abilene Christian,fcs,UAC,-12.362566204148324,186
+Prairie View A&M,fcs,SWAC,-12.436901518460996,187
+Merrimack,fcs,FCS Independents,-12.532802427027747,188
+Central Arkansas,fcs,UAC,-12.614081473163708,189
+New Hampshire,fcs,Coastal Athletic,-12.677470207328318,190
+Houston Christian,fcs,Southland,-12.707058612825847,191
+New Mexico State,fbs,Conference USA,-12.75728821039855,192
+UT Martin,fcs,OVC,-12.7593785641452,193
+Lafayette,fcs,Patriot,-12.84844538774592,194
+Rhode Island,fcs,Coastal Athletic,-12.849037307861428,195
+Lindenwood,fcs,OVC,-12.861537656488586,196
+Southeast Missouri State,fcs,OVC,-12.877024653100706,197
+Eastern Illinois,fcs,OVC,-12.89708741841466,198
+Delaware State,fcs,MEAC,-12.951597749682538,199
+Yale,fcs,Ivy,-12.964621165802,200
+Fordham,fcs,Patriot,-13.000604238605604,201
+Charleston Southern,fcs,OVC,-13.019892694558605,202
+Northern Iowa,fcs,MVFC,-13.036225595335152,203
+Southern,fcs,SWAC,-13.037841361043627,204
+Wofford,fcs,Southern,-13.263488079066006,205
+Texas Southern,fcs,SWAC,-13.28181080835735,206
+Bucknell,fcs,Patriot,-13.29482770077281,207
+Eastern Kentucky,fcs,UAC,-13.357669269049692,208
+Valparaiso,fcs,Pioneer,-13.729449001266849,209
+UL Monroe,fbs,Sun Belt,-13.747550527714424,210
+Howard,fcs,MEAC,-13.798509523877486,211
+Tennessee State,fcs,OVC,-13.921719893550792,212
+Murray State,fcs,MVFC,-14.00403123040117,213
+Army,fbs,American Athletic,-14.107414602989902,214
+Grambling,fcs,SWAC,-14.344140822359975,215
+Indiana State,fcs,MVFC,-14.361117650045596,216
+Georgetown,fcs,Patriot,-14.467662247495232,217
+Akron,fbs,Mid-American,-14.64042767759944,218
+Richmond,fcs,Patriot,-14.738204644529173,219
+Illinois State,fcs,MVFC,-14.747776233745455,220
+SE Louisiana,fcs,Southland,-14.821897676875473,221
+East Texas A&M,fcs,Southland,-14.920114594048075,222
+McNeese,fcs,Southland,-14.983748652299864,223
+Presbyterian,fcs,Pioneer,-15.093362436542492,224
+Florida A&M,fcs,SWAC,-15.125612380463988,225
+Bethune-Cookman,fcs,SWAC,-15.345663425765547,226
+Eastern Washington,fcs,Big Sky,-15.46526303827129,227
+Northern Colorado,fcs,Big Sky,-15.545631286513396,228
+Gardner-Webb,fcs,OVC,-15.637158795168466,229
+Southern Illinois,fcs,MVFC,-15.694014887253788,230
+Pennsylvania,fcs,Ivy,-15.697921900696564,231
+The Citadel,fcs,Southern,-16.02477136236028,232
+Columbia,fcs,Ivy,-16.201167134507383,233
+Morehead State,fcs,Pioneer,-16.231413552766803,234
+Charlotte,fbs,American Athletic,-16.355564960153977,235
+Cal Poly,fcs,Big Sky,-16.583213656982537,236
+Long Island University,fcs,NEC,-16.59424630296454,237
+Samford,fcs,Southern,-16.66247307679368,238
+Stetson,fcs,Pioneer,-16.808767014919965,239
+Wagner,fcs,NEC,-16.81672929195114,240
+Davidson,fcs,Pioneer,-17.15867340302975,241
+William & Mary,fcs,Patriot,-17.355262698605696,242
+California,fbs,ACC,-17.507393401404073,243
+Drake,fcs,Pioneer,-17.608507627565032,244
+Kent State,fbs,Mid-American,-17.619406899136138,245
+Bowling Green,fbs,Mid-American,-17.91121288041387,246
+Utah Tech,fcs,Big Sky,-18.051929844690708,247
+Mississippi Valley State,fcs,SWAC,-18.327162522354417,248
+Nicholls,fcs,Southland,-18.384096157139656,249
+Sam Houston,fbs,Conference USA,-19.14996640719314,250
+Eastern Michigan,fbs,Mid-American,-19.300875149805435,251
+Hampton,fcs,Coastal Athletic,-19.449140606827033,252
+Maine,fcs,Coastal Athletic,-19.465288372892303,253
+Portland State,fcs,Big Sky,-19.57401754824027,254
+VMI,fcs,Southern,-21.331194549885705,255
+Missouri State,fbs,Conference USA,-21.9118119811436,256
+Ball State,fbs,Mid-American,-22.991092798129678,257
+Sacramento State,fbs,Mid-American,-23.692507689923588,258
+UTEP,fbs,Mountain West,-23.869628002985145,259
+Northwestern State,fcs,Southland,-24.235679978053014,260
