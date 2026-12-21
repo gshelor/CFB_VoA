@@ -407,11 +407,19 @@ if (as.integer(cfb_week) == 14) {
   #     VoA_text
   #   )
 } else if (as.integer(cfb_week) == 16) {
-  gt_top25_title <- paste(year, "CFP First Round", VoA_Top25_text)
-  gt_title <- paste(year, "CFP First Round", VoA_text)
+  gt_top25_title <- paste(
+    year,
+    "CFP First Round & FCS Semifinals",
+    VoA_Top25_text
+  )
+  gt_title <- paste(year, "CFP First Round & FCS Semifinals", VoA_text)
 } else if (as.integer(cfb_week) == 17) {
-  gt_top25_title <- paste(year, "CFP Quarterfinals", VoA_Top25_text)
-  gt_title <- paste(year, "CFP Quarterfinals", VoA_text)
+  gt_top25_title <- paste(
+    year,
+    "CFP Quarterfinals & FCS Championship",
+    VoA_Top25_text
+  )
+  gt_title <- paste(year, "CFP Quarterfinals & FCS Championship", VoA_text)
 } else if (as.integer(cfb_week) == 18) {
   gt_top25_title <- paste(year, "CFP Semifinals", VoA_Top25_text)
   gt_title <- paste(year, "CFP Semifinals", VoA_text)
